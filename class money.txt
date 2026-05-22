@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบเก็บเงินห้อง</title>
+    <style>
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: #FAF8F5; /* โทนสีขาวครีม */
+            color: #333333;
+            margin: 0;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .dashboard {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        .card {
+            background-color: #FFFFFF;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            flex: 1;
+            text-align: center;
+        }
+        .card h3 { margin: 0 0 10px 0; color: #666; font-size: 16px; }
+        .card .amount { font-size: 28px; font-weight: bold; color: #2c3e50; }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+        th { background-color: #f1f1f1; font-weight: 600; }
+        td:first-child { text-align: left; }
+        
+        /* สถานะต่างๆ */
+        .status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            color: white;
+            font-size: 12px;
+        }
+        .status.green { background-color: #4CAF50; } /* จ่ายแล้ว */
+        .status.red { background-color: #F44336; }   /* ค้างชำระ */
+        .status.blue { background-color: #2196F3; }  /* ลา */
+        
+        .btn-login {
+            background-color: #333;
+            color: #fff;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h2>💰 กองทุนห้องเรียนของเรา</h2>
+        <a href="#" class="btn-login">เข้าสู่ระบบ (แอดมิน)</a>
+    </div>
+
+    <!-- สรุปยอดเงิน -->
+    <div class="dashboard">
+        <div class="card">
+            <h3>เงินรวมทั้งหมด (หักรายจ่ายแล้ว)</h3>
+            <div class="amount">1,500 บาท</div>
+        </div>
+        <div class="card">
+            <h3>เก็บได้สัปดาห์นี้ (สัปดาห์ที่ 1)</h3>
+            <div class="amount">350 บาท</div>
+        </div>
+        <div class="card">
+            <h3>เป้าหมายการเก็บ</h3>
+            <div class="amount">10 บาท / สัปดาห์</div>
+        </div>
+    </div>
+
+    <!-- ตารางรายชื่อ -->
+    <table>
+        <thead>
+            <tr>
+                <th>เลขที่ / ชื่อ-นามสกุล</th>
+                <th>สัปดาห์ที่ 1</th>
+                <th>สัปดาห์ที่ 2</th>
+                <th>สัปดาห์ที่ 3</th>
+                <!-- ลากยาวไปจนถึงสัปดาห์ที่ 20 -->
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>1. สมชาย ใจดี</td>
+                <td><span class="status green">จ่ายแล้ว</span></td>
+                <td><span class="status red">ค้างชำระ</span></td>
+                <td>-</td>
+            </tr>
+            <tr>
+                <td>2. สมหญิง รักเรียน</td>
+                <td><span class="status green">จ่ายแล้ว</span></td>
+                <td><span class="status blue">ลา</span></td>
+                <td>-</td>
+            </tr>
+            <!-- วนลูปรายชื่อให้ครบ 35 คน -->
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>
